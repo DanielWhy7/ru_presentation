@@ -1,26 +1,35 @@
 \documentclass{beamer}
-\usepackage[T2A]{fontenc}      % Явно указываем кодировку шрифта ДО babel
-\usepackage[utf8]{inputenc}    % Кодировка исходного файла
-\usepackage[russian]{babel}    % Теперь babel увидит нужную кодировку
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
 \usepackage{amsmath, amssymb}
 \usepackage{graphicx}
 \usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
 
 % Настройка темы оформления
 \usetheme{Madrid}
 \usecolortheme{default}
 % \setbeamercolor{title}{fg=white, bg=blue!70!black}
 % \setbeamercolor{frametitle}{fg=blue!80!black}
+% \setbeamercolor{block title}{fg=white, bg=blue!60!black}
+% \setbeamercolor{block body}{bg=blue!5!white}
 
 % Убираем навигационные символы
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{footline}[frame number]
 
+% Дополнительные настройки
+\setbeamercovered{transparent}
+\setbeamertemplate{enumerate items}[square]
+
 % Заголовок и автор
 \title{Фейковые аудиозаписи и deepfake-вещание:\\ противодействие и распознавание}
 \author{Бикметов Даниель}
 \institute{Самарский Университет}
-\date{15 мая}
+\date{15 мая 2026}
 
 \begin{document}
 
@@ -29,6 +38,12 @@
 \titlepage
 \end{frame}
 
+% Слайд 0: План презентации
+\begin{frame}{Содержание}
+\tableofcontents
+\end{frame}
+
+\section{Введение}
 % Слайд 1: Актуальность
 \begin{frame}{Актуальность проблемы}
 \begin{itemize}[<+->]
@@ -36,44 +51,254 @@
     \item В январе 2026 года зафиксирован всплеск распространения фейковой информации, \alert{9 единиц} оказались дипфейками.
     \item Злоумышленники маскируют подделки: реальная запись + сгенерированный аудиоряд.
     \item Это уже не единичные звонки, а \textbf{технологическая угроза на государственном уровне}.
-    \item Основная проблема: большинство систем \textbf{не способны эффективно распознавать} дипфейки.
 \end{itemize}
+
+\vfill
+
+\begin{block}{Ключевая проблема}
+Большинство существующих систем \textbf{не способны эффективно распознавать} дипфейки в реальном времени.
+\end{block}
 \end{frame}
 
-% Слайд 2: Технологии противодействия
+% Слайд 4: Типы угроз
+\begin{frame}{Типы аудиодипфейков}
+\begin{columns}[T]
+\column{0.44\textwidth}
+\begin{block}{Полная генерация}
+Создание речи \alert{с нуля} на основе текста. Не требует исходной записи человека.
+\end{block}
+
+\begin{block}{Конверсия голоса}
+Замена голоса диктора на \alert{целевой голос} при сохранении интонаций и эмоций.
+\end{block}
+
+\column{0.5\textwidth}
+\begin{block}{Клонирование}
+Создание точной \alert{цифровой копии} голоса конкретного человека по короткому образцу.
+\end{block}
+
+\begin{block}{Манипуляция}
+Редактирование \alert{существующей записи} — изменение слов, тона, пауз.
+\end{block}
+\end{columns}
+
+\vfill
+\centering
+\textcolor{blue!70!black}{\textit{Особую опасность представляют комбинированные методы (аудио + видео)}}
+\end{frame}
+
+\section{Технологии противодействия}
+% Слайд 5: Технологии противодействия
 \begin{frame}{Технологии противодействия}
-\begin{enumerate}
+\begin{enumerate}[<+->]
     \item \textbf{Проактивная защита} \\
     Встраивание защитных патчей в аудиофайл (помеха, нарушающая работу алгоритмов сбора голосовой биометрии).
-    \vfill
+    
     \item \textbf{Активное распознавание} \\
     Нейросетевые модели (свёрточные сети, Vision Transformers, LSTM) — эффективность до \alert{99\%}. \\
     Мультимодальный подход: аудио + видео.
-    \vfill
+    
     \item \textbf{Детекция в реальном времени} \\
-    ``Аудиодетектор лжи'' (Астрахань), \texttt{OmniSpeech AI Detect} — точность выявления \alert{95--97\%}.
+    ``Аудиодетектор лжи'' (Астрахань), \texttt{OmniSpeech AI Detect}.
 \end{enumerate}
 \end{frame}
 
-% Слайд 3: Правовое регулирование
-\begin{frame}{Правовое регулирование}
-\begin{itemize}
-    \item Минцифры РФ обсуждает \textbf{маркировку} сгенерированного контента цифровыми водяными знаками.
-    \item Совет Федерации разработал законопроект о \textbf{запрете} на создание и распространение дипфейков без согласия человека.
-    \item Предлагается ввести \textbf{административную и уголовную ответственность} в зависимости от тяжести последствий.
-    \item \textbf{Итог}: двухлинейное противодействие \\
-    $\rightarrow$ технологическое (распознавание и защита) \\
-    $\rightarrow$ правовое (юридическая база для наказания).
-\end{itemize}
+% Слайд 6: Сравнение эффективности
+\begin{frame}{Эффективность методов распознавания}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    height=0.7\textheight,
+    enlargelimits=0.15,
+    legend style={at={(0.5,0.15)}, anchor=north, legend columns=-1},
+    ylabel={Точность (\%)},
+    symbolic x coords={Только аудио, Мультимодальный},
+    xtick=data,
+    ymin=0, ymax=100,
+    nodes near coords,
+    nodes near coords align={vertical},
+]
+\addplot coordinates {(Только аудио, 85) (Мультимодальный, 99)};
+\addplot coordinates {(Только аудио, 82) (Мультимодальный, 97)};
+\legend{CNN, LSTM}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\vfill
+\begin{block}{Вывод}
+Мультимодальный подход (аудио + видео) повышает точность распознавания на \textbf{14--17\%}.
+\end{block}
 \end{frame}
 
-% Заключительный слайд
-\begin{frame}{Заключение}
+% Слайд 7: OmniSpeech AI Detect
+\begin{frame}{Пример: OmniSpeech AI Detect}
+\begin{columns}[T]
+\column{0.6\textwidth}
+\begin{itemize}
+    \item Анализирует \textbf{речевые паттерны} во время живых видеозвонков
+    \item Определяет микроколебания голоса, несвойственные синтезированной речи
+    \item Точность выявления: \alert{95--97\%}
+    \item Время анализа: \textbf{< 0.5 секунды}
+\end{itemize}
+
+\vfill
+\begin{block}{Ключевая особенность}
+Работает в \textbf{реальном времени}, не требует предварительной записи голоса пользователя.
+\end{block}
+
+\column{0.4\textwidth}
+\centering
+\fbox{\parbox{3cm}{\centering \texttt{OmniSpeech}\\ AI Detect \\ \vspace{0.5cm} \textcolor{green}{\checkmark} Real-time \\ \textcolor{green}{\checkmark} 97\% accuracy}}
+\end{columns}
+\end{frame}
+
+\section{Правовое регулирование}
+% Слайд 8: Правовое регулирование
+\begin{frame}{Правовое регулирование в РФ}
+\begin{itemize}
+    \item \textbf{Минцифры РФ}: обсуждается маркировка сгенерированного контента цифровыми водяными знаками.
+    \item \textbf{Совет Федерации}: разработан законопроект о запрете на создание и распространение дипфейков без согласия человека.
+    \item \textbf{Ответственность}: административная и уголовная в зависимости от тяжести последствий.
+\end{itemize}
+
+\vfill
+
+\begin{columns}
+\column{0.45\textwidth}
+\begin{block}{Предлагаемые меры}
+\begin{itemize}
+    \item Обязательная маркировка
+    \item Согласие на использование голоса
+    \item Уголовная ответственность за клевету
+\end{itemize}
+\end{block}
+
+\column{0.45\textwidth}
+\begin{block}{Ожидаемые результаты}
+\begin{itemize}
+    \item Снижение числа атак
+    \item Правовая защита граждан
+    \item Прозрачность контента
+\end{itemize}
+\end{block}
+\end{columns}
+\end{frame}
+
+\section{Международный опыт}
+% Слайд 9: Международный опыт
+\begin{frame}{Международный опыт}
+\begin{table}
+\centering
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Страна} & \textbf{Регулирование} & \textbf{Штрафы} \\ \hline
+США & California AB 730 & до \$100 000 \\ \hline
+Китай & Обязательная маркировка & от 10 000 ¥ \\ \hline
+ЕС & AI Act (высокий риск) & до €30 млн \\ \hline
+\end{tabular}
+\end{table}
+
+\vfill
 \begin{center}
-\Large Борьба с аудиодипфейками требует \\ \textbf{сочетания алгоритмов и законодательства}. \\
-\vspace{1cm}
-\small Благодарю за внимание!
+\textcolor{blue!70!black}{\textbf{Россия} — на стадии разработки законопроекта}
 \end{center}
+\end{frame}
+
+\section{Повышение цифровой грамотности}
+% Слайд 10: Цифровая грамотность
+\begin{frame}{Повышение цифровой грамотности}
+\begin{columns}[T]
+\column{0.48\textwidth}
+\begin{block}{Почему это важно?}
+\begin{itemize}
+    \item \textbf{90\%} дипфейков успешно обманывают неподготовленных людей
+    \item Человек — \alert{самое слабое звено} в системе защиты
+    \item Технологии распознавания не дают 100\% гарантии
+\end{itemize}
+\end{block}
+
+\begin{block}{Ключевые навыки}
+\begin{itemize}
+    \item Критическое мышление
+    \item Проверка источников
+    \item Использование инструментов верификации
+\end{itemize}
+\end{block}
+
+\column{0.48\textwidth}
+\begin{block}{Что делать?}
+\begin{enumerate}
+    \item Сомневаться в неожиданных звонках
+    \item Перепроверять информацию по другим каналам
+    \item Использовать кодовые слова в семье
+    \item Обучать пожилых родственников
+\end{enumerate}
+\end{block}
+
+\vfill
+\centering
+\textcolor{blue!70!black}{\textbf{Цифровая гигиена} — лучшая защита от социальной инженерии}
+\end{columns}
+\end{frame}
+
+% Слайд 10: Стратегия противодействия
+\begin{frame}{Комплексная стратегия противодействия}
+\begin{center}
+\begin{tikzpicture}[node distance=4.5cm, auto]
+\node[draw, fill=blue!20, rectangle, rounded corners, text width=3cm, align=center] (tech) {Технологическая \\ защита};
+\node[draw, fill=blue!20, rectangle, rounded corners, text width=3cm, align=center, right of=tech] (law) {Правовая \\ база};
+\node[draw, fill=blue!20, rectangle, rounded corners, text width=3cm, align=center, below of=tech] (ed) {Просвещение \\ граждан};
+\node[draw, fill=red!20, rectangle, rounded corners, text width=3cm, align=center, right of=ed] (int) {Международное \\ сотрудничество};
+
+\draw[->, thick] (tech) -- (law);
+\draw[->, thick] (tech) -- (ed);
+\draw[->, thick] (law) -- (int);
+\draw[->, thick] (ed) -- (int);
+\end{tikzpicture}
+\end{center}
+
+\vfill
+\begin{block}{Только комплексный подход}
+Ни одна из мер в отдельности не способна полностью решить проблему.
+\end{block}
+\end{frame}
+
+\section{Заключение}
+% Слайд 11: Заключение
+\begin{frame}{Итоги}
+\begin{center}
+\Large \textbf{Борьба с аудиодипфейками требует} \\
+\vspace{0.5cm}
+\alert{сочетания алгоритмов и законодательства}.
+\end{center}
+
+\vspace{1cm}
+
+\begin{columns}
+\column{0.33\textwidth}
+\centering
+\textbf{Разработка} \\
+систем \\
+распознавания
+
+\column{0.33\textwidth}
+\centering
+\textbf{Правовая} \\
+защита \\
+граждан
+
+\column{0.33\textwidth}
+\centering
+\textbf{Повышение} \\
+цифровой \\
+грамотности
+\end{columns}
+
+\vspace{1cm}
+\centering
+\small Благодарю за внимание!
 \end{frame}
 
 \end{document}
