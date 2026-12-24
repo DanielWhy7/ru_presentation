@@ -1,304 +1,392 @@
-\documentclass[aspectratio=169]{beamer}
-\usepackage[T2A]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage[russian]{babel}
-\usepackage{amsmath, amssymb}
-\usepackage{graphicx}
-\usepackage{xcolor}
-\usepackage{tikz}
-\usepackage{pgfplots}
-\pgfplotsset{compat=1.18}
+\documentclass[aspectratio=169, 11pt]{beamer}
 
-% Настройка темы оформления
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{cmap}
+
+\usepackage{amsmath, amssymb}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{automata, positioning, arrows.meta, calc, shapes.geometric}
+
 \usetheme{Madrid}
 \usecolortheme{default}
-% \setbeamercolor{title}{fg=white, bg=blue!70!black}
-% \setbeamercolor{frametitle}{fg=blue!80!black}
-% \setbeamercolor{block title}{fg=white, bg=blue!60!black}
-% \setbeamercolor{block body}{bg=blue!5!white}
-
-% Убираем навигационные символы
 \setbeamertemplate{navigation symbols}{}
-\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{items}[circle]
+\setbeamertemplate{blocks}[rounded][shadow=true]
+\setbeamercolor{structure}{fg=blue!55!black}
 
-% Дополнительные настройки
-\setbeamercovered{transparent}
-\setbeamertemplate{enumerate items}[square]
+\hypersetup{colorlinks=true, linkcolor=blue!60!black, urlcolor=blue!60!black}
 
-% Заголовок и автор
-\title{Фейковые аудиозаписи и deepfake-вещание:\\ противодействие и распознавание}
-\author{Бикметов Даниель}
-\institute{Самарский Университет}
-\date{15 мая 2026}
+\title{Теория вероятностей и случайных процессов}
+\subtitle{Андрей Марков: путь петербургского академика, спор с Некрасовым и создание теории цепей Маркова}
+\author{Ваше имя}
+\institute{Ваша организация}
+\date{\today}
 
 \begin{document}
 
-% Титульный слайд
 \begin{frame}
-\titlepage
+    \titlepage
+    \note{Марков — ученик Чебышева. В 1886 году — экстраординарный профессор Петербургского университета и адъюнкт Академии наук; в 1890 году — экстраординарный академик; в 1896 году — ординарный (действительный) академик по кафедре математики. Спор с Некрасовым шёл около 15 лет и касался не только математики, но и философии свободы воли.}
 \end{frame}
 
-% Слайд 0: План презентации
-\begin{frame}{Содержание}
-\tableofcontents
+\begin{frame}{План}
+    \tableofcontents
 \end{frame}
 
-\section{Введение}
-% Слайд 1: Актуальность
-\begin{frame}{Актуальность проблемы}
-\begin{itemize}[<+->]
-    \item Количество дипфейков в сети \textbf{удваивается ежегодно} — по оценкам, уже более \alert{8 миллионов} файлов.
-    \item В январе 2026 года зафиксирован всплеск распространения фейковой информации, \alert{9 единиц} оказались дипфейками.
-    \item Злоумышленники маскируют подделки: реальная запись + сгенерированный аудиоряд.
-    \item Это уже не единичные звонки, а \textbf{технологическая угроза на государственном уровне}.
-\end{itemize}
-
-\vfill
-
-\begin{block}{Ключевая проблема}
-Большинство существующих систем \textbf{не способны эффективно распознавать} дипфейки в реальном времени.
-\end{block}
+\begin{frame}{Загадка на старте}
+    \begin{center}
+        \Large Почему поисковик находит «важную» страницу,\\[2mm]
+        если никто не расставлял страницы по важности?
+    \end{center}
+    \pause
+    \begin{block}{Ответ}
+        «Важность» — компонента \alert{стационарного распределения}
+        случайного блуждания по ссылкам.\\
+        А это язык цепей Маркова.
+    \end{block}
 \end{frame}
 
-% Слайд 4: Типы угроз
-\begin{frame}{Типы аудиодипфейков}
-\begin{columns}[T]
-\column{0.44\textwidth}
-\begin{block}{Полная генерация}
-Создание речи \alert{с нуля} на основе текста. Не требует исходной записи человека.
-\end{block}
+\section{Путь петербургского академика}
 
-\begin{block}{Конверсия голоса}
-Замена голоса диктора на \alert{целевой голос} при сохранении интонаций и эмоций.
-\end{block}
-
-\column{0.5\textwidth}
-\begin{block}{Клонирование}
-Создание точной \alert{цифровой копии} голоса конкретного человека по короткому образцу.
-\end{block}
-
-\begin{block}{Манипуляция}
-Редактирование \alert{существующей записи} — изменение слов, тона, пауз.
-\end{block}
-\end{columns}
-
-\vfill
-\centering
-\textcolor{blue!70!black}{\textit{Особую опасность представляют комбинированные методы (аудио + видео)}}
+\begin{frame}{Андрей Андреевич Марков (1856–1922)}
+    \begin{itemize}
+        \item<1-> Рязань, 1856 \(\to\) Петроград, 1922
+        \item<2-> Ученик П. Л. Чебышева
+        \item<3-> Профессор (1886), ординарный академик (1896)
+        \item<4-> Теория чисел, анализ, теория вероятностей
+        \item<5-> «Исчисление вероятностей» (1900)
+    \end{itemize}
+    \note{Родился 2 (14) июня 1856 года в Рязани, умер 20 июля 1922 года в Петрограде. Окончил Санкт-Петербургский университет в 1878 году. В 1886 году избран экстраординарным профессором и адъюнктом Академии наук, в 1890 году — экстраординарным академиком, в 1896 году — ординарным (действительным) академиком по кафедре математики.}
 \end{frame}
 
-\section{Технологии противодействия}
-% Слайд 5: Технологии противодействия
-\begin{frame}{Технологии противодействия}
-\begin{enumerate}[<+->]
-    \item \textbf{Проактивная защита} \\
-    Встраивание защитных патчей в аудиофайл (помеха, нарушающая работу алгоритмов сбора голосовой биометрии).
-    
-    \item \textbf{Активное распознавание} \\
-    Нейросетевые модели (свёрточные сети, Vision Transformers, LSTM) — эффективность до \alert{99\%}. \\
-    Мультимодальный подход: аудио + видео.
-    
-    \item \textbf{Детекция в реальном времени} \\
-    ``Аудиодетектор лжи'' (Астрахань), \texttt{OmniSpeech AI Detect}.
-\end{enumerate}
+\begin{frame}{Петербургская школа: Чебышев \(\to\) Марков}
+    \begin{itemize}
+        \item<1-> Чебышев — лекции в Петербургском университете
+        \item<2-> Марков продолжает предельные теоремы и ЗБЧ
+        \item<3-> 1886 — адъюнкт Академии наук
+        \item<4-> 1890 — экстраординарный академик
+        \item<5-> 1896 — ординарный академик
+    \end{itemize}
+    \note{По предложению Чебышева Марков был избран адъюнктом Академии наук в 1886 году. В 1890 году — экстраординарным академиком, в 1896 году — ординарным академиком по кафедре математики. Научные интересы Маркова сформировались под решающим влиянием лекций Чебышева.}
 \end{frame}
 
-% Слайд 6: Сравнение эффективности
-\begin{frame}{Эффективность методов распознавания}
-\begin{center}
-\begin{tikzpicture}
-\begin{axis}[
-    ybar,
-    height=0.7\textheight,
-    enlargelimits=0.15,
-    legend style={at={(0.5,0.15)}, anchor=north, legend columns=-1},
-    ylabel={Точность (\%)},
-    symbolic x coords={Только аудио, Мультимодальный},
-    xtick=data,
-    ymin=0, ymax=100,
-    nodes near coords,
-    nodes near coords align={vertical},
-]
-\addplot coordinates {(Только аудио, 85) (Мультимодальный, 99)};
-\addplot coordinates {(Только аудио, 82) (Мультимодальный, 97)};
-\legend{CNN, LSTM}
-\end{axis}
-\end{tikzpicture}
-\end{center}
+\section{Спор с Некрасовым}
 
-\vfill
-\begin{block}{Вывод}
-Мультимодальный подход (аудио + видео) повышает точность распознавания на \textbf{14--17\%}.
-\end{block}
+\begin{frame}{П. А. Некрасов: контекст спора}
+    \begin{itemize}
+        \item<1-> Тезис Некрасова: для ЗБЧ нужна \emph{попарная независимость}
+        \item<2-> Аргументация выходила за математику — к \emph{свободе воли}
+        \item<3-> Спор длился около 15 лет
+    \end{itemize}
+    \note{Павел Алексеевич Некрасов утверждал, что для выполнения закона больших чисел необходима попарная независимость случайных слагаемых. Через вероятность и случайность он обосновывал тезис о свободе воли. Спор касался не только техники доказательств, но и места науки в жизни общества.}
 \end{frame}
 
-% Слайд 7: OmniSpeech AI Detect
-\begin{frame}{Пример: OmniSpeech AI Detect}
-\begin{columns}[T]
-\column{0.6\textwidth}
-\begin{itemize}
-    \item Анализирует \textbf{речевые паттерны} во время живых видеозвонков
-    \item Определяет микроколебания голоса, несвойственные синтезированной речи
-    \item Точность выявления: \alert{95--97\%}
-    \item Время анализа: \textbf{< 0.5 секунды}
-\end{itemize}
-
-\vfill
-\begin{block}{Ключевая особенность}
-Работает в \textbf{реальном времени}, не требует предварительной записи голоса пользователя.
-\end{block}
-
-\column{0.4\textwidth}
-\centering
-\fbox{\parbox{3cm}{\centering \texttt{OmniSpeech}\\ AI Detect \\ \vspace{0.5cm} \textcolor{green}{\checkmark} Real-time \\ \textcolor{green}{\checkmark} 97\% accuracy}}
-\end{columns}
+\begin{frame}{Контраргумент Маркова}
+    \begin{itemize}
+        \item<1-> 1906: пример \emph{зависимых} величин
+        \item<2-> Конечная однородная цепь Маркова
+        \item<3-> ЗБЧ всё равно выполняется
+        \item<4-> Независимость — не необходима
+    \end{itemize}
+    \note{Марков построил конечную однородную цепь Маркова — пример зависимых случайных величин, для которых закон больших чисел всё равно выполняется. Это прямо опровергало утверждение Некрасова и стало первым шагом к созданию теории цепей.}
 \end{frame}
 
-\section{Правовое регулирование}
-% Слайд 8: Правовое регулирование
-\begin{frame}{Правовое регулирование в РФ}
-\begin{itemize}
-    \item \textbf{Минцифры РФ}: обсуждается маркировка сгенерированного контента цифровыми водяными знаками.
-    \item \textbf{Совет Федерации}: разработан законопроект о запрете на создание и распространение дипфейков без согласия человека.
-    \item \textbf{Ответственность}: административная и уголовная в зависимости от тяжести последствий.
-\end{itemize}
-
-\vfill
-
-\begin{columns}
-\column{0.45\textwidth}
-\begin{block}{Предлагаемые меры}
-\begin{itemize}
-    \item Обязательная маркировка
-    \item Согласие на использование голоса
-    \item Уголовная ответственность за клевету
-\end{itemize}
-\end{block}
-
-\column{0.45\textwidth}
-\begin{block}{Ожидаемые результаты}
-\begin{itemize}
-    \item Снижение числа атак
-    \item Правовая защита граждан
-    \item Прозрачность контента
-\end{itemize}
-\end{block}
-\end{columns}
+\begin{frame}{Контрпример Маркова в числах}
+    Цепь с двумя состояниями: \(A\) и \(B\).
+    \[
+        P=\begin{pmatrix} 1/2 & 1/2 \\[1mm] 1/4 & 3/4 \end{pmatrix}
+    \]
+    \begin{itemize}
+        \item<2-> Из \(A\): в \(B\) с вероятностью \(1/2\)
+        \item<3-> Из \(B\): в \(A\) с вероятностью \(1/4\)
+        \item<4-> Стационарное: \(\pi_A=1/3,\ \pi_B=2/3\)
+        \item<5-> Доля времени в \(B\) \(\to 2/3\)
+    \end{itemize}
 \end{frame}
 
-\section{Международный опыт}
-% Слайд 9: Международный опыт
-\begin{frame}{Международный опыт}
-\begin{table}
-\centering
-\begin{tabular}{|l|l|l|}
-\hline
-\textbf{Страна} & \textbf{Регулирование} & \textbf{Штрафы} \\ \hline
-США & California AB 730 & до \$100 000 \\ \hline
-Китай & Обязательная маркировка & от 10 000 ¥ \\ \hline
-ЕС & AI Act (высокий риск) & до €30 млн \\ \hline
-\end{tabular}
-\end{table}
-
-\vfill
-\begin{center}
-\textcolor{blue!70!black}{\textbf{Россия} — на стадии разработки законопроекта}
-\end{center}
+\begin{frame}{Марков и «Евгений Онегин» (1913)}
+    \begin{itemize}
+        \item<1-> Марков пересчитал гласные и согласные в «Онегине»
+        \item<2-> Проверил, что буквы образуют \emph{цепь Маркова}
+        \item<3-> Первое применение цепей к реальному языку
+        \item<4-> Прямая дорога к \(n\)-граммам и языковым моделям
+    \end{itemize}
+    \note{В 1913 году Марков проанализировал последовательность гласных и согласных в романе Пушкина «Евгений Онегин» и показал, что она хорошо описывается цепью Маркова. Это классический пример применения теории к реальным данным и прямой предшественник современных языковых моделей.}
 \end{frame}
 
-\section{Повышение цифровой грамотности}
-% Слайд 10: Цифровая грамотность
-\begin{frame}{Повышение цифровой грамотности}
-\begin{columns}[T]
-\column{0.48\textwidth}
-\begin{block}{Почему это важно?}
-\begin{itemize}
-    \item \textbf{90\%} дипфейков успешно обманывают неподготовленных людей
-    \item Человек — \alert{самое слабое звено} в системе защиты
-    \item Технологии распознавания не дают 100\% гарантии
-\end{itemize}
-\end{block}
+\section{Цепи Маркова: язык теории}
 
-\begin{block}{Ключевые навыки}
-\begin{itemize}
-    \item Критическое мышление
-    \item Проверка источников
-    \item Использование инструментов верификации
-\end{itemize}
-\end{block}
-
-\column{0.48\textwidth}
-\begin{block}{Что делать?}
-\begin{enumerate}
-    \item Сомневаться в неожиданных звонках
-    \item Перепроверять информацию по другим каналам
-    \item Использовать кодовые слова в семье
-    \item Обучать пожилых родственников
-\end{enumerate}
-\end{block}
-
-\vfill
-\centering
-\textcolor{blue!70!black}{\textbf{Цифровая гигиена} — лучшая защита от социальной инженерии}
-\end{columns}
+\begin{frame}{Определение цепи Маркова}
+    \begin{definition}
+        \(\{X_n\}\) — \emph{цепь Маркова}, если
+        \[
+        P(X_{n+1}=j \mid X_n=i,\, X_{n-1},\dots)
+        = P(X_{n+1}=j \mid X_n=i).
+        \]
+    \end{definition}
+    \begin{itemize}
+        \item<2-> Матрица \(P=(p_{ij})\), \(\sum_j p_{ij}=1\)
+        \item<3-> «Память» — один шаг
+    \end{itemize}
+    \only<4->{
+    \begin{center}
+    \begin{tikzpicture}[
+        state/.style={circle, draw, minimum size=0.9cm, thick, fill=blue!8, font=\scriptsize},
+        >={Stealth[length=1.8mm]}
+    ]
+        \node[state] (A) at (0,0)    {\(A\)};
+        \node[state] (B) at (3,0)    {\(B\)};
+        \draw[->] (A) edge[loop above] node[font=\tiny]{\(1/2\)} (A);
+        \draw[->] (A) to[bend left=20] node[above, font=\tiny]{\(1/2\)} (B);
+        \draw[->] (B) to[bend left=20] node[below, font=\tiny]{\(1/4\)} (A);
+        \draw[->] (B) edge[loop above] node[font=\tiny]{\(3/4\)} (B);
+    \end{tikzpicture}
+    \end{center}}
 \end{frame}
 
-% Слайд 11: Стратегия противодействия
-\begin{frame}{Комплексная стратегия противодействия}
-\begin{center}
-\begin{tikzpicture}[node distance=4.5cm, auto]
-\node[draw, fill=blue!20, rectangle, rounded corners, text width=3cm, align=center] (tech) {Технологическая \\ защита};
-\node[draw, fill=blue!20, rectangle, rounded corners, text width=3cm, align=center, right of=tech] (law) {Правовая \\ база};
-\node[draw, fill=blue!20, rectangle, rounded corners, text width=3cm, align=center, below of=tech] (ed) {Просвещение \\ граждан};
-\node[draw, fill=red!20, rectangle, rounded corners, text width=3cm, align=center, right of=ed] (int) {Международное \\ сотрудничество};
+\begin{frame}{Цепь Маркова: три состояния}
+    \begin{center}
+    \begin{tikzpicture}[
+        state/.style={circle, draw, minimum size=1.1cm, thick, fill=blue!8, font=\small},
+        >={Stealth[length=2mm]}
+    ]
+        \node[state] (S) at (0,0)       {Солнце};
+        \node[state] (O) at (4.5,0)     {Облако};
+        \node[state] (D) at (2.25,-2.6) {Дождь};
 
-\draw[->, thick] (tech) -- (law);
-\draw[->, thick] (tech) -- (ed);
-\draw[->, thick] (law) -- (int);
-\draw[->, thick] (ed) -- (int);
-\end{tikzpicture}
-\end{center}
+        \draw[->] (S) edge[loop above] node[font=\scriptsize]{\(0.8\)} (S);
+        \draw[->] (S) to[bend left=15]  node[above, font=\scriptsize]{\(0.2\)} (O);
+        \draw[->] (O) edge[loop above] node[font=\scriptsize]{\(0.5\)} (O);
+        \draw[->] (O) to[bend left=15]  node[above, font=\scriptsize]{\(0.1\)} (S);
+        \draw[->] (O) to[bend left=15]  node[right, font=\scriptsize]{\(0.4\)} (D);
+        \draw[->] (D) to[bend left=15]  node[left, font=\scriptsize]{\(0.6\)} (O);
+        \draw[->] (D) edge[loop below]  node[font=\scriptsize]{\(0.4\)} (D);
 
-\vfill
-\begin{block}{Только комплексный подход}
-Ни одна из мер в отдельности не способна полностью решить проблему.
-\end{block}
+        \only<2->{
+            \draw[red, very thick, ->, rounded corners]
+                (S) to[bend left=15] (O) to[bend left=15] (D);
+        }
+    \end{tikzpicture}
+    \end{center}
+    \only<2->{\footnotesize Красным — пример траектории.}
+\end{frame}
+
+\begin{frame}{Стационарное распределение}
+    \begin{itemize}
+        \item<1-> Неприводимая + апериодичная цепь
+        \item<2-> Единственное \(\pi\): \(\pi = \pi P\)
+        \item<3-> \(X_n \to \pi\) независимо от старта
+        \item<4-> Основа PageRank
+    \end{itemize}
+    \note{Для неприводимой и апериодичной цепи существует единственное стационарное распределение π = πP. Распределение X_n при n→∞ сходится к π независимо от начального состояния. Именно это свойство лежит в основе PageRank.}
+\end{frame}
+
+\section{Советская школа}
+
+\begin{frame}{Советская школа: Колмогоров и марковские процессы}
+    \begin{itemize}
+        \item<1-> 1933 — аксиоматика Колмогорова
+        \item<2-> Уравнения Колмогорова–Чепмена
+        \item<3-> Цепи со счётным множеством состояний
+        \item<4-> Эргодичность: Крылов–Боголюбов
+        \item<5-> Стационарные процессы: Хинчин
+    \end{itemize}
+    \note{А. Н. Колмогоров в 1933 году аксиоматизировал теорию вероятностей («Grundbegriffe der Wahrscheinlichkeitsrechnung»). Уравнения Колмогорова–Чепмена задают эволюцию переходных вероятностей. Теория цепей Маркова со счётным множеством состояний и эргодические теоремы Крылова–Боголюбова превратили марковские цепи из контрпримера в общий аппарат. А. Я. Хинчин развил теорию стационарных случайных процессов.}
+\end{frame}
+
+\begin{frame}{Марковские цепи в советской прикладной науке}
+    \begin{itemize}
+        \item<1-> Массовое обслуживание: Хинчин, Поллячек
+        \item<2-> Надёжность технических систем
+        \item<3-> Стохастическая динамика и фильтрация
+        \item<4-> Планирование эксперимента и статистика
+    \end{itemize}
+    \note{В СССР марковские процессы стали рабочим инструментом теории массового обслуживания (А. Я. Хинчин, Г. П. Поллячек), теории надёжности, стохастической динамики и математической статистики. Именно советская школа превратила марковские цепи в универсальный язык прикладной вероятности.}
+\end{frame}
+
+\section{Цепи Маркова сегодня}
+
+\begin{frame}{PageRank: случайный блуждающий по вебу}
+    \begin{center}
+    \begin{tikzpicture}[
+        page/.style={rectangle, draw, minimum size=0.8cm, thick, fill=green!8, font=\scriptsize},
+        >={Stealth[length=1.8mm]}
+    ]
+        \node[page] (1) at (0,0)    {1};
+        \node[page] (2) at (2.5,0)  {2};
+        \node[page] (3) at (1.25,-1.8) {3};
+        \node[page] (4) at (3.75,-1.8) {4};
+        \draw[->] (1) -- (2);
+        \draw[->] (1) -- (3);
+        \draw[->] (2) -- (4);
+        \draw[->] (3) -- (2);
+        \draw[->] (3) -- (4);
+        \draw[->] (4) to[bend left=20] (1);
+    \end{tikzpicture}
+    \end{center}
+    \begin{itemize}
+        \item<2-> Страницы — состояния, ссылки — переходы
+        \item<3-> PageRank = компонента \(\pi\)
+        \item<4-> Google ищет стационарный вектор графа
+    \end{itemize}
+    \note{Страницы — состояния цепи; гиперссылки — возможные переходы. PageRank страницы интерпретируется как компонента стационарного распределения марковской цепи, описывающей случайного блуждающего пользователя. Алгоритм Google, по сути, вычисляет этот стационарный вектор для графа Интернета. Современные приложения выросли из той же традиции, которую в XX веке развивала советская школа.}
+\end{frame}
+
+\begin{frame}{Марковская цепь в вашем телефоне}
+    \begin{itemize}
+        \item<1-> Предиктивный ввод — \(n\)-граммы
+        \item<2-> \(n\)-грамма = цепь порядка \(n-1\)
+        \item<3-> Языковые модели — потомки той же идеи
+    \end{itemize}
+    \pause
+    \begin{block}{Проверьте себя}
+        Какая последовательность вероятнее при \(P(A\to A)=P(B\to B)=0.9\):\\
+        \texttt{АААААБББББ} или \texttt{АБАБАБАБАБ}?
+    \end{block}
+    \pause
+    \textbf{Ответ:} первая — цепь «любит» оставаться в состоянии.
+\end{frame}
+
+\begin{frame}{Нейросети: скрытые марковские модели}
+    \begin{itemize}
+        \item<1-> HMM — распознавание речи
+        \item<2-> Гибрид HMM + нейросеть
+        \item<3-> Перцептрон оценивает вероятности переходов
+    \end{itemize}
+    \note{Скрытые марковские модели долгое время были одной из самых успешных моделей в распознавании речи. Гибрид HMM и нейросетей использует нейросеть для оценки вероятностей состояний и переходов. Многослойный перцептрон в сочетании с HMM позволяет учитывать контекст и последовательность событий.}
+\end{frame}
+
+\begin{frame}{Диффузионные модели}
+    \begin{itemize}
+        \item<1-> Прямой процесс зашумления — марковская цепь
+        \item<2-> Обратный процесс учит нейросеть
+        \item<3-> Neural CTMC — непрерывные цепи для генерации
+    \end{itemize}
+    \note{В диффузионных моделях прямой процесс добавления шума является марковской цепью. Обратный процесс — восстановление данных из шума — изучается нейросетью. Современные подходы (Neural Continuous-Time Markov Chain) используют непрерывные марковские цепи для генерации языка и дискретных данных.}
+\end{frame}
+
+\begin{frame}{Другие применения}
+    \begin{itemize}
+        \item<1-> Сигналы: выделение на фоне шума
+        \item<2-> Финансы: временные ряды
+        \item<3-> Биология и климат: состояния систем
+        \item<4-> Экономика: поддержка решений
+    \end{itemize}
+\end{frame}
+
+\section{Хронология}
+
+\begin{frame}{От спора к алгоритму}
+    \begin{center}
+    \begin{tikzpicture}[
+        year/.style={font=\small\bfseries},
+        event/.style={font=\scriptsize, align=center, text width=1.7cm},
+        >={Stealth[length=2mm]}
+    ]
+        \draw[->, thick] (0,0) -- (15,0);
+        \foreach \x/\y/\t in {
+            0.7/1856/{родился},
+            2.4/1886/{профессор, адъюнкт},
+            4.1/1896/{ординарный академик},
+            5.8/1906/{контрпример},
+            7.5/1913/{«Онегин»},
+            9.2/1922/{умер},
+            10.9/1933/{Колмогоров},
+            12.6/1998/{PageRank},
+            14.3/2026/{Neural CTMC}
+        }{
+            \draw (\x,0.15) -- (\x,-0.15);
+            \node[year, above=2pt] at (\x,0.2) {\y};
+            \node[event, below=4pt] at (\x,-0.2) {\t};
+        }
+    \end{tikzpicture}
+    \end{center}
+    \footnotesize{Спор 1906–1912 годов \(\to\) советская школа \(\to\) алгоритмы XXI века.}
 \end{frame}
 
 \section{Заключение}
-% Слайд 12: Заключение
-\begin{frame}{Итоги}
-\begin{center}
-\Large \textbf{Борьба с аудиодипфейками требует} \\
-\vspace{0.5cm}
-\alert{сочетания алгоритмов и законодательства}.
-\end{center}
 
-\vspace{1cm}
+\begin{frame}{Проверь себя: три вопроса}
+    \begin{block}{1} Обязательна ли независимость для ЗБЧ? \end{block}
+    \pause
+    \begin{block}{2} Что такое стационарное распределение? \end{block}
+    \pause
+    \begin{block}{3} Почему PageRank — марковская цепь? \end{block}
+    \pause
+    \begin{block}{Ответы}
+        1) Нет — контрпример 1906 года.\\
+        2) \(\pi=\pi P\).\\
+        3) Страницы — состояния, важность — компонента \(\pi\).
+    \end{block}
+\end{frame}
 
-\begin{columns}
-\column{0.33\textwidth}
-\centering
-\textbf{Разработка} \\
-систем \\
-распознавания
+\begin{frame}{Заключение}
+    \begin{itemize}
+        \item<1-> Спор о независимости и устойчивости средних
+        \item<2-> Ответ Маркова — теория цепей
+        \item<3-> Советская школа: Колмогоров, Хинчин, Крылов–Боголюбов
+        \item<4-> Сегодня: поиск, речь, генеративный ИИ
+        \item<5-> Фундаментальная наука с долгим горизонтом
+    \end{itemize}
+\end{frame}
 
-\column{0.33\textwidth}
-\centering
-\textbf{Правовая} \\
-защита \\
-граждан
+\begin{frame}{Полезные ссылки}
+    \begin{center}
+        \href{https://en.wikipedia.org/wiki/Markov_chain}
+             {\beamergotobutton{Markov chain}}
+        \quad
+        \href{https://en.wikipedia.org/wiki/Andrey_Markov}
+             {\beamergotobutton{Andrey Markov}}
+        \\[3mm]
+        \href{https://en.wikipedia.org/wiki/Andrey_Kolmogorov}
+             {\beamergotobutton{Andrey Kolmogorov}}
+        \quad
+        \href{https://en.wikipedia.org/wiki/PageRank}
+             {\beamergotobutton{PageRank}}
+        \\[3mm]
+        \href{https://en.wikipedia.org/wiki/Hidden_Markov_model}
+             {\beamergotobutton{Hidden Markov model}}
+        \quad
+        \href{https://en.wikipedia.org/wiki/Diffusion_model}
+             {\beamergotobutton{Diffusion model}}
+    \end{center}
+\end{frame}
 
-\column{0.33\textwidth}
-\centering
-\textbf{Повышение} \\
-цифровой \\
-грамотности
-\end{columns}
+\section{Литература}
 
-\vspace{1cm}
-\centering
-\small Благодарю за внимание!
+\begin{frame}{Литература I}
+    \footnotesize
+    \begin{thebibliography}{9}
+        \bibitem{markov1900}
+            Марков А. А. \emph{Исчисление вероятностей}. СПб., 1900.
+        \bibitem{seneta1996}
+            Seneta E. Markov and the Birth of Chain Dependence Theory // International Statistical Review. 1996. Vol. 64, No. 3. P. 255–263.
+        \bibitem{markov1912}
+            Марков А. А. Отповедь П. А. Некрасову // Математический сборник. 1912. Т. 28, вып. 2. С. 215–227.
+        \bibitem{markov1913}
+            Марков А. А. Пример статистического исследования над текстом «Евгения Онегина» // Известия Имп. Академии наук. 1913.
+        \bibitem{nekrasov2004}
+            Nekrasov P. A. // Encyclopedia of Statistical Sciences. Wiley, 2004.
+    \end{thebibliography}
+\end{frame}
+
+\begin{frame}{Литература II}
+    \footnotesize
+    \begin{thebibliography}{9}
+        \bibitem{kolmogorov1933}
+            Колмогоров А. Н. Grundbegriffe der Wahrscheinlichkeitsrechnung. Berlin: Springer, 1933.
+        \bibitem{khinchin}
+            Хинчин А. Я. Работы по математической теории массового обслуживания. М.: Физматгиз, 1963.
+        \bibitem{krylov_bogolyubov}
+            Крылов Н. М., Боголюбов Н. Н. Общая теория меры в нелинейной механике. Киев, 1937.
+        \bibitem{ishii2021}
+            Ishii H., Tempo R. Markov Chains and Ranking Problems in Web Search // Encyclopedia of Systems and Control. Springer, 2021. P. 1175–1181.
+        \bibitem{neuralctmc2026}
+            Neural Continuous-Time Markov Chain: Discrete Diffusion via Decoupled Jump Timing and Direction // NeurIPS. 2026.
+    \end{thebibliography}
 \end{frame}
 
 \end{document}
