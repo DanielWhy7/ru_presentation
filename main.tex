@@ -1,4 +1,4 @@
-\documentclass[aspectratio=169, 11pt]{beamer}
+\documentclass[aspectratio=169, 12pt]{beamer}
 
 \usepackage[utf8]{inputenc}
 \usepackage[T2A]{fontenc}
@@ -10,24 +10,100 @@
 \usepackage{tikz}
 \usetikzlibrary{automata, positioning, arrows.meta, calc, shapes.geometric}
 
-\usetheme{Madrid}
-\usecolortheme{default}
+% ============================================================
+%  OLD PAPER — HIGH CONTRAST / PROJECTOR-FRIENDLY
+% ============================================================
+
+% --- Палитра: максимальный контраст ---
+\definecolor{paperbg}{HTML}{FDFBF2}      % почти белый кремовый
+\definecolor{paperlight}{HTML}{F4ECD8}   % чуть темнее для блоков
+\definecolor{paperdark}{HTML}{3D2410}    % очень тёмный коричневый
+\definecolor{paperaccent}{HTML}{7A3B10}  % тёмная сепия
+\definecolor{ink}{HTML}{0F0B07}          % почти чёрные чернила
+
+% --- Базовая тема ---
+\usetheme{default}
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{items}[circle]
-\setbeamertemplate{blocks}[rounded][shadow=true]
-\setbeamercolor{structure}{fg=blue!55!black}
+\setbeamertemplate{blocks}[rounded][shadow=false]
 
-\hypersetup{colorlinks=true, linkcolor=blue!60!black, urlcolor=blue!60!black}
+% --- Цвета ---
+\setbeamercolor{background canvas}{bg=paperbg}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamercolor{structure}{fg=paperdark}
+\setbeamercolor{frametitle}{fg=paperdark}
+\setbeamercolor{title}{fg=paperdark}
+\setbeamercolor{subtitle}{fg=paperaccent}
+\setbeamercolor{author}{fg=ink}
+\setbeamercolor{institute}{fg=ink}
+\setbeamercolor{date}{fg=paperdark}
+\setbeamercolor{block title}{bg=paperdark, fg=paperbg}
+\setbeamercolor{block body}{bg=paperlight, fg=ink}
+\setbeamercolor{itemize item}{fg=paperaccent}
+\setbeamercolor{itemize subitem}{fg=paperaccent}
+\setbeamercolor{section in toc}{fg=paperdark}
+\setbeamercolor{alerted text}{fg=paperaccent}
+\setbeamerfont{alerted text}{series=\bfseries}
+
+% --- Шрифты: sans-тело (читаемость) + serif-заголовки (стиль) ---
+\setbeamerfont{frametitle}{family=\rmfamily, series=\bfseries, size=\Large}
+\setbeamerfont{title}{family=\rmfamily, series=\bfseries, size=\LARGE}
+\setbeamerfont{subtitle}{family=\rmfamily, size=\large}
+\setbeamerfont{block title}{size=\large, series=\bfseries}
+\setbeamerfont{itemize/enumerate body}{size=\large}
+\setbeamerfont{itemize/enumerate subbody}{size=\normalsize}
+\setbeamerfont{section in toc}{size=\large}
+
+% --- Поля: используем ширину по максимуму ---
+\setbeamersize{text margin left=7mm, text margin right=7mm}
+
+% --- Фон: ровный, без виньетки ---
+\setbeamertemplate{background canvas}{%
+  \color{paperbg}\rule{\paperwidth}{\paperheight}%
+}
+
+% --- Заголовок слайда + жирная линейка ---
+\makeatletter
+\setbeamertemplate{frametitle}{%
+  \ifx\insertframetitle\@empty\else
+    \vspace{0.2cm}
+    {\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle}\\[-0.3mm]
+    {\color{paperaccent}\rule{6cm}{1pt}}
+  \fi
+}
+\makeatother
+
+% --- Межстрочные интервалы ---
+\setbeamertemplate{itemize/enumerate body begin}{\vspace{0.5mm}}
+\setbeamertemplate{itemize/enumerate body end}{\vspace{0.5mm}}
+\setlength{\leftmargini}{1.1em}
+
+% --- Титульный слайд ---
+\setbeamertemplate{title page}{%
+  \vfill
+  \begin{center}
+    {\color{paperaccent}\rule{7cm}{1pt}}\\[5mm]
+    {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle}\\[3mm]
+    {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle}\\[6mm]
+    {\color{paperaccent}\rule{7cm}{1pt}}\\[12mm]
+    {\usebeamerfont{author}\usebeamercolor[fg]{author}\insertauthor}\\[2mm]
+    {\usebeamerfont{institute}\usebeamercolor[fg]{institute}\insertinstitute}\\[2mm]
+    {\usebeamerfont{date}\usebeamercolor[fg]{date}\insertdate}
+  \end{center}
+  \vfill
+}
+
+\hypersetup{colorlinks=true, linkcolor=paperdark, urlcolor=paperdark}
 
 \title{Теория вероятностей и случайных процессов}
 \subtitle{Андрей Марков: путь петербургского академика, спор с Некрасовым и создание теории цепей Маркова}
-\author{Ваше имя}
-\institute{Ваша организация}
+\author{Бикметов Даниель Азатович}
+\institute{Самарский Университет}
 \date{\today}
 
 \begin{document}
 
-\begin{frame}
+\begin{frame}[plain]
     \titlepage
     \note{Марков — ученик Чебышева. В 1886 году — экстраординарный профессор Петербургского университета и адъюнкт Академии наук; в 1890 году — экстраординарный академик; в 1896 году — ординарный (действительный) академик по кафедре математики. Спор с Некрасовым шёл около 15 лет и касался не только математики, но и философии свободы воли.}
 \end{frame}
@@ -38,11 +114,12 @@
 
 \begin{frame}{Загадка на старте}
     \begin{center}
-        \Large Почему поисковик находит «важную» страницу,\\[2mm]
+        \Huge Почему поисковик находит «важную» страницу,\\[3mm]
         если никто не расставлял страницы по важности?
     \end{center}
     \pause
     \begin{block}{Ответ}
+        \large
         «Важность» — компонента \alert{стационарного распределения}
         случайного блуждания по ссылкам.\\
         А это язык цепей Маркова.
@@ -77,8 +154,8 @@
 
 \begin{frame}{П. А. Некрасов: контекст спора}
     \begin{itemize}
-        \item<1-> Тезис Некрасова: для ЗБЧ нужна \emph{попарная независимость}
-        \item<2-> Аргументация выходила за математику — к \emph{свободе воли}
+        \item<1-> Тезис Некрасова: для ЗБЧ нужна \alert{попарная независимость}
+        \item<2-> Аргументация выходила за математику — к \alert{свободе воли}
         \item<3-> Спор длился около 15 лет
     \end{itemize}
     \note{Павел Алексеевич Некрасов утверждал, что для выполнения закона больших чисел необходима попарная независимость случайных слагаемых. Через вероятность и случайность он обосновывал тезис о свободе воли. Спор касался не только техники доказательств, но и места науки в жизни общества.}
@@ -86,10 +163,10 @@
 
 \begin{frame}{Контраргумент Маркова}
     \begin{itemize}
-        \item<1-> 1906: пример \emph{зависимых} величин
+        \item<1-> 1906: пример \alert{зависимых} величин
         \item<2-> Конечная однородная цепь Маркова
         \item<3-> ЗБЧ всё равно выполняется
-        \item<4-> Независимость — не необходима
+        \item<4-> Независимость — \alert{не необходима}
     \end{itemize}
     \note{Марков построил конечную однородную цепь Маркова — пример зависимых случайных величин, для которых закон больших чисел всё равно выполняется. Это прямо опровергало утверждение Некрасова и стало первым шагом к созданию теории цепей.}
 \end{frame}
@@ -110,7 +187,7 @@
 \begin{frame}{Марков и «Евгений Онегин» (1913)}
     \begin{itemize}
         \item<1-> Марков пересчитал гласные и согласные в «Онегине»
-        \item<2-> Проверил, что буквы образуют \emph{цепь Маркова}
+        \item<2-> Проверил, что буквы образуют \alert{цепь Маркова}
         \item<3-> Первое применение цепей к реальному языку
         \item<4-> Прямая дорога к \(n\)-граммам и языковым моделям
     \end{itemize}
@@ -129,20 +206,20 @@
     \end{definition}
     \begin{itemize}
         \item<2-> Матрица \(P=(p_{ij})\), \(\sum_j p_{ij}=1\)
-        \item<3-> «Память» — один шаг
+        \item<3-> «Память» — \alert{один шаг}
     \end{itemize}
     \only<4->{
     \begin{center}
     \begin{tikzpicture}[
-        state/.style={circle, draw, minimum size=0.9cm, thick, fill=blue!8, font=\scriptsize},
+        state/.style={circle, draw=paperdark, line width=1pt, minimum size=0.9cm, fill=paperlight, font=\scriptsize},
         >={Stealth[length=1.8mm]}
     ]
         \node[state] (A) at (0,0)    {\(A\)};
         \node[state] (B) at (3,0)    {\(B\)};
-        \draw[->] (A) edge[loop above] node[font=\tiny]{\(1/2\)} (A);
-        \draw[->] (A) to[bend left=20] node[above, font=\tiny]{\(1/2\)} (B);
-        \draw[->] (B) to[bend left=20] node[below, font=\tiny]{\(1/4\)} (A);
-        \draw[->] (B) edge[loop above] node[font=\tiny]{\(3/4\)} (B);
+        \draw[->, ink] (A) edge[loop above] node[font=\tiny]{\(1/2\)} (A);
+        \draw[->, ink] (A) to[bend left=20] node[above, font=\tiny]{\(1/2\)} (B);
+        \draw[->, ink] (B) to[bend left=20] node[below, font=\tiny]{\(1/4\)} (A);
+        \draw[->, ink] (B) edge[loop above] node[font=\tiny]{\(3/4\)} (B);
     \end{tikzpicture}
     \end{center}}
 \end{frame}
@@ -150,23 +227,23 @@
 \begin{frame}{Цепь Маркова: три состояния}
     \begin{center}
     \begin{tikzpicture}[
-        state/.style={circle, draw, minimum size=1.1cm, thick, fill=blue!8, font=\small},
+        state/.style={circle, draw=paperdark, line width=1pt, minimum size=1.1cm, fill=paperlight, font=\small},
         >={Stealth[length=2mm]}
     ]
         \node[state] (S) at (0,0)       {Солнце};
         \node[state] (O) at (4.5,0)     {Облако};
         \node[state] (D) at (2.25,-2.6) {Дождь};
 
-        \draw[->] (S) edge[loop above] node[font=\scriptsize]{\(0.8\)} (S);
-        \draw[->] (S) to[bend left=15]  node[above, font=\scriptsize]{\(0.2\)} (O);
-        \draw[->] (O) edge[loop above] node[font=\scriptsize]{\(0.5\)} (O);
-        \draw[->] (O) to[bend left=15]  node[above, font=\scriptsize]{\(0.1\)} (S);
-        \draw[->] (O) to[bend left=15]  node[right, font=\scriptsize]{\(0.4\)} (D);
-        \draw[->] (D) to[bend left=15]  node[left, font=\scriptsize]{\(0.6\)} (O);
-        \draw[->] (D) edge[loop below]  node[font=\scriptsize]{\(0.4\)} (D);
+        \draw[->, ink] (S) edge[loop above] node[font=\scriptsize]{\(0.8\)} (S);
+        \draw[->, ink] (S) to[bend left=15]  node[above, font=\scriptsize]{\(0.2\)} (O);
+        \draw[->, ink] (O) edge[loop above] node[font=\scriptsize]{\(0.5\)} (O);
+        \draw[->, ink] (O) to[bend left=15]  node[above, font=\scriptsize]{\(0.1\)} (S);
+        \draw[->, ink] (O) to[bend left=15]  node[right, font=\scriptsize]{\(0.4\)} (D);
+        \draw[->, ink] (D) to[bend left=15]  node[left, font=\scriptsize]{\(0.6\)} (O);
+        \draw[->, ink] (D) edge[loop below]  node[font=\scriptsize]{\(0.4\)} (D);
 
         \only<2->{
-            \draw[red, very thick, ->, rounded corners]
+            \draw[red!70!black, line width=1.5pt, ->, rounded corners]
                 (S) to[bend left=15] (O) to[bend left=15] (D);
         }
     \end{tikzpicture}
@@ -177,7 +254,7 @@
 \begin{frame}{Стационарное распределение}
     \begin{itemize}
         \item<1-> Неприводимая + апериодичная цепь
-        \item<2-> Единственное \(\pi\): \(\pi = \pi P\)
+        \item<2-> Единственное \(\pi\): \alert{\(\pi = \pi P\)}
         \item<3-> \(X_n \to \pi\) независимо от старта
         \item<4-> Основа PageRank
     \end{itemize}
@@ -212,24 +289,24 @@
 \begin{frame}{PageRank: случайный блуждающий по вебу}
     \begin{center}
     \begin{tikzpicture}[
-        page/.style={rectangle, draw, minimum size=0.8cm, thick, fill=green!8, font=\scriptsize},
+        page/.style={rectangle, draw=paperdark, line width=1pt, minimum size=0.8cm, fill=paperlight, font=\scriptsize},
         >={Stealth[length=1.8mm]}
     ]
         \node[page] (1) at (0,0)    {1};
         \node[page] (2) at (2.5,0)  {2};
         \node[page] (3) at (1.25,-1.8) {3};
         \node[page] (4) at (3.75,-1.8) {4};
-        \draw[->] (1) -- (2);
-        \draw[->] (1) -- (3);
-        \draw[->] (2) -- (4);
-        \draw[->] (3) -- (2);
-        \draw[->] (3) -- (4);
-        \draw[->] (4) to[bend left=20] (1);
+        \draw[->, ink] (1) -- (2);
+        \draw[->, ink] (1) -- (3);
+        \draw[->, ink] (2) -- (4);
+        \draw[->, ink] (3) -- (2);
+        \draw[->, ink] (3) -- (4);
+        \draw[->, ink] (4) to[bend left=20] (1);
     \end{tikzpicture}
     \end{center}
     \begin{itemize}
         \item<2-> Страницы — состояния, ссылки — переходы
-        \item<3-> PageRank = компонента \(\pi\)
+        \item<3-> PageRank = компонента \alert{\(\pi\)}
         \item<4-> Google ищет стационарный вектор графа
     \end{itemize}
     \note{Страницы — состояния цепи; гиперссылки — возможные переходы. PageRank страницы интерпретируется как компонента стационарного распределения марковской цепи, описывающей случайного блуждающего пользователя. Алгоритм Google, по сути, вычисляет этот стационарный вектор для графа Интернета. Современные приложения выросли из той же традиции, которую в XX веке развивала советская школа.}
@@ -243,6 +320,7 @@
     \end{itemize}
     \pause
     \begin{block}{Проверьте себя}
+        \large
         Какая последовательность вероятнее при \(P(A\to A)=P(B\to B)=0.9\):\\
         \texttt{АААААБББББ} или \texttt{АБАБАБАБАБ}?
     \end{block}
@@ -282,11 +360,11 @@
 \begin{frame}{От спора к алгоритму}
     \begin{center}
     \begin{tikzpicture}[
-        year/.style={font=\small\bfseries},
-        event/.style={font=\scriptsize, align=center, text width=1.7cm},
+        year/.style={font=\small\bfseries, text=paperdark},
+        event/.style={font=\scriptsize, align=center, text width=1.7cm, text=ink},
         >={Stealth[length=2mm]}
     ]
-        \draw[->, thick] (0,0) -- (15,0);
+        \draw[->, line width=1pt, paperdark] (0,0) -- (15,0);
         \foreach \x/\y/\t in {
             0.7/1856/{родился},
             2.4/1886/{профессор, адъюнкт},
@@ -298,7 +376,7 @@
             12.6/1998/{PageRank},
             14.3/2026/{Neural CTMC}
         }{
-            \draw (\x,0.15) -- (\x,-0.15);
+            \draw[paperdark] (\x,0.15) -- (\x,-0.15);
             \node[year, above=2pt] at (\x,0.2) {\y};
             \node[event, below=4pt] at (\x,-0.2) {\t};
         }
@@ -317,6 +395,7 @@
     \begin{block}{3} Почему PageRank — марковская цепь? \end{block}
     \pause
     \begin{block}{Ответы}
+        \large
         1) Нет — контрпример 1906 года.\\
         2) \(\pi=\pi P\).\\
         3) Страницы — состояния, важность — компонента \(\pi\).
