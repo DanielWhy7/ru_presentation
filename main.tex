@@ -1,9 +1,9 @@
 \documentclass[aspectratio=169, 12pt]{beamer}
 
+\usepackage{cmap}
 \usepackage[utf8]{inputenc}
 \usepackage[T2A]{fontenc}
 \usepackage[russian]{babel}
-\usepackage{cmap}
 
 \usepackage{amsmath, amssymb}
 \usepackage{hyperref}
@@ -11,23 +11,20 @@
 \usetikzlibrary{automata, positioning, arrows.meta, calc, shapes.geometric}
 
 % ============================================================
-%  OLD PAPER — HIGH CONTRAST / PROJECTOR-FRIENDLY
+%  OLD PAPER — HIGH CONTRAST / BOLD / SIMPLE / 7 MIN
 % ============================================================
 
-% --- Палитра: максимальный контраст ---
-\definecolor{paperbg}{HTML}{FDFBF2}      % почти белый кремовый
-\definecolor{paperlight}{HTML}{F4ECD8}   % чуть темнее для блоков
-\definecolor{paperdark}{HTML}{3D2410}    % очень тёмный коричневый
-\definecolor{paperaccent}{HTML}{7A3B10}  % тёмная сепия
-\definecolor{ink}{HTML}{0F0B07}          % почти чёрные чернила
+\definecolor{paperbg}{HTML}{FDFBF2}
+\definecolor{paperlight}{HTML}{F4ECD8}
+\definecolor{paperdark}{HTML}{3D2410}
+\definecolor{paperaccent}{HTML}{7A3B10}
+\definecolor{ink}{HTML}{0F0B07}
 
-% --- Базовая тема ---
 \usetheme{default}
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{items}[circle]
 \setbeamertemplate{blocks}[rounded][shadow=false]
 
-% --- Цвета ---
 \setbeamercolor{background canvas}{bg=paperbg}
 \setbeamercolor{normal text}{fg=ink}
 \setbeamercolor{structure}{fg=paperdark}
@@ -41,28 +38,30 @@
 \setbeamercolor{block body}{bg=paperlight, fg=ink}
 \setbeamercolor{itemize item}{fg=paperaccent}
 \setbeamercolor{itemize subitem}{fg=paperaccent}
-\setbeamercolor{section in toc}{fg=paperdark}
 \setbeamercolor{alerted text}{fg=paperaccent}
+\setbeamercolor{page number in head/foot}{fg=paperdark}
 \setbeamerfont{alerted text}{series=\bfseries}
 
-% --- Шрифты: sans-тело (читаемость) + serif-заголовки (стиль) ---
+% --- Жирный текст везде ---
+\setbeamerfont{normal text}{series=\bfseries}
+\setbeamerfont{itemize/enumerate body}{series=\bfseries, size=\large}
+\setbeamerfont{itemize/enumerate subbody}{series=\bfseries, size=\normalsize}
+\setbeamerfont{block body}{series=\bfseries}
+\setbeamerfont{block title}{series=\bfseries, size=\large}
+\setbeamerfont{author}{series=\bfseries, size=\large}
+\setbeamerfont{institute}{series=\bfseries, size=\large}
+\setbeamerfont{date}{series=\bfseries, size=\large}
+
 \setbeamerfont{frametitle}{family=\rmfamily, series=\bfseries, size=\Large}
 \setbeamerfont{title}{family=\rmfamily, series=\bfseries, size=\LARGE}
-\setbeamerfont{subtitle}{family=\rmfamily, size=\large}
-\setbeamerfont{block title}{size=\large, series=\bfseries}
-\setbeamerfont{itemize/enumerate body}{size=\large}
-\setbeamerfont{itemize/enumerate subbody}{size=\normalsize}
-\setbeamerfont{section in toc}{size=\large}
+\setbeamerfont{subtitle}{family=\rmfamily, series=\bfseries, size=\large}
 
-% --- Поля: используем ширину по максимуму ---
 \setbeamersize{text margin left=7mm, text margin right=7mm}
 
-% --- Фон: ровный, без виньетки ---
 \setbeamertemplate{background canvas}{%
   \color{paperbg}\rule{\paperwidth}{\paperheight}%
 }
 
-% --- Заголовок слайда + жирная линейка ---
 \makeatletter
 \setbeamertemplate{frametitle}{%
   \ifx\insertframetitle\@empty\else
@@ -73,12 +72,18 @@
 }
 \makeatother
 
-% --- Межстрочные интервалы ---
+\setbeamertemplate{footline}{%
+  \hfill
+  {\usebeamercolor[fg]{page number in head/foot}%
+   \usebeamerfont{page number in head/foot}%
+   \textbf{\insertframenumber/\inserttotalframenumber}}%
+  \hspace{7mm}\vspace{3mm}%
+}
+
 \setbeamertemplate{itemize/enumerate body begin}{\vspace{0.5mm}}
 \setbeamertemplate{itemize/enumerate body end}{\vspace{0.5mm}}
 \setlength{\leftmargini}{1.1em}
 
-% --- Титульный слайд ---
 \setbeamertemplate{title page}{%
   \vfill
   \begin{center}
@@ -102,137 +107,93 @@
 \date{\today}
 
 \begin{document}
+\mathversion{bold}
 
+% ------------------------------------------------------------
 \begin{frame}[plain]
     \titlepage
-    \note{Марков — ученик Чебышева. В 1886 году — экстраординарный профессор Петербургского университета и адъюнкт Академии наук; в 1890 году — экстраординарный академик; в 1896 году — ординарный (действительный) академик по кафедре математики. Спор с Некрасовым шёл около 15 лет и касался не только математики, но и философии свободы воли.}
+    \note{Марков — ученик Чебышева. Профессор с 1886 года, ординарный академик с 1896 года. Спор с Некрасовым шёл около 15 лет.}
 \end{frame}
 
-\begin{frame}{План}
-    \tableofcontents
-\end{frame}
-
+% ------------------------------------------------------------
 \begin{frame}{Загадка на старте}
     \begin{center}
-        \Huge Почему поисковик находит «важную» страницу,\\[3mm]
+        \LARGE Почему поисковик находит «важную» страницу,\\[2mm]
         если никто не расставлял страницы по важности?
     \end{center}
+    \vspace{3mm}
     \pause
-    \begin{block}{Ответ}
-        \large
-        «Важность» — компонента \alert{стационарного распределения}
-        случайного блуждания по ссылкам.\\
-        А это язык цепей Маркова.
+    \begin{block}{Короткий ответ}
+        «Важность» — это \alert{к чему система приходит в итоге},
+        если долго случайно кликать по ссылкам.\\
+        А язык, на котором это описано, — \alert{цепи Маркова}.
     \end{block}
+    \note{Представьте, что вы случайно кликаете по ссылкам. Через много шагов вы будете чаще попадать на страницы, на которые ведёт много ссылок. Это и есть их важность.}
 \end{frame}
 
-\section{Путь петербургского академика}
-
-\begin{frame}{Андрей Андреевич Марков (1856–1922)}
+% ------------------------------------------------------------
+\begin{frame}{Кто такой Андрей Марков}
     \begin{itemize}
-        \item<1-> Рязань, 1856 \(\to\) Петроград, 1922
-        \item<2-> Ученик П. Л. Чебышева
-        \item<3-> Профессор (1886), ординарный академик (1896)
-        \item<4-> Теория чисел, анализ, теория вероятностей
-        \item<5-> «Исчисление вероятностей» (1900)
+        \item<1-> Жил в 1856–1922, Петербург
+        \item<2-> Ученик Чебышева
+        \item<3-> Профессор, академик
+        \item<4-> Придумал «цепи Маркова»
     \end{itemize}
-    \note{Родился 2 (14) июня 1856 года в Рязани, умер 20 июля 1922 года в Петрограде. Окончил Санкт-Петербургский университет в 1878 году. В 1886 году избран экстраординарным профессором и адъюнктом Академии наук, в 1890 году — экстраординарным академиком, в 1896 году — ординарным (действительным) академиком по кафедре математики.}
+    \note{Марков — петербургский математик, ученик Чебышева. Профессор с 1886 года, ординарный академик с 1896 года. Автор учебника «Исчисление вероятностей» (1900).}
 \end{frame}
 
-\begin{frame}{Петербургская школа: Чебышев \(\to\) Марков}
+% ------------------------------------------------------------
+\begin{frame}{О чём был спор}
     \begin{itemize}
-        \item<1-> Чебышев — лекции в Петербургском университете
-        \item<2-> Марков продолжает предельные теоремы и ЗБЧ
-        \item<3-> 1886 — адъюнкт Академии наук
-        \item<4-> 1890 — экстраординарный академик
-        \item<5-> 1896 — ординарный академик
-    \end{itemize}
-    \note{По предложению Чебышева Марков был избран адъюнктом Академии наук в 1886 году. В 1890 году — экстраординарным академиком, в 1896 году — ординарным академиком по кафедре математики. Научные интересы Маркова сформировались под решающим влиянием лекций Чебышева.}
-\end{frame}
-
-\section{Спор с Некрасовым}
-
-\begin{frame}{П. А. Некрасов: контекст спора}
-    \begin{itemize}
-        \item<1-> Тезис Некрасова: для ЗБЧ нужна \alert{попарная независимость}
-        \item<2-> Аргументация выходила за математику — к \alert{свободе воли}
+        \item<1-> Некрасов: чтобы средние были устойчивыми,\\
+                 события должны быть \alert{независимыми}
+        \item<2-> Марков: \alert{не обязательно}
         \item<3-> Спор длился около 15 лет
     \end{itemize}
-    \note{Павел Алексеевич Некрасов утверждал, что для выполнения закона больших чисел необходима попарная независимость случайных слагаемых. Через вероятность и случайность он обосновывал тезис о свободе воли. Спор касался не только техники доказательств, но и места науки в жизни общества.}
+    \note{Павел Некрасов считал, что для устойчивости средних нужна независимость. Марков возражал. Спор касался не только математики, но и философии свободы воли.}
 \end{frame}
 
-\begin{frame}{Контраргумент Маркова}
-    \begin{itemize}
-        \item<1-> 1906: пример \alert{зависимых} величин
-        \item<2-> Конечная однородная цепь Маркова
-        \item<3-> ЗБЧ всё равно выполняется
-        \item<4-> Независимость — \alert{не необходима}
-    \end{itemize}
-    \note{Марков построил конечную однородную цепь Маркова — пример зависимых случайных величин, для которых закон больших чисел всё равно выполняется. Это прямо опровергало утверждение Некрасова и стало первым шагом к созданию теории цепей.}
-\end{frame}
-
-\begin{frame}{Контрпример Маркова в числах}
-    Цепь с двумя состояниями: \(A\) и \(B\).
-    \[
-        P=\begin{pmatrix} 1/2 & 1/2 \\[1mm] 1/4 & 3/4 \end{pmatrix}
-    \]
-    \begin{itemize}
-        \item<2-> Из \(A\): в \(B\) с вероятностью \(1/2\)
-        \item<3-> Из \(B\): в \(A\) с вероятностью \(1/4\)
-        \item<4-> Стационарное: \(\pi_A=1/3,\ \pi_B=2/3\)
-        \item<5-> Доля времени в \(B\) \(\to 2/3\)
-    \end{itemize}
-\end{frame}
-
-\begin{frame}{Марков и «Евгений Онегин» (1913)}
-    \begin{itemize}
-        \item<1-> Марков пересчитал гласные и согласные в «Онегине»
-        \item<2-> Проверил, что буквы образуют \alert{цепь Маркова}
-        \item<3-> Первое применение цепей к реальному языку
-        \item<4-> Прямая дорога к \(n\)-граммам и языковым моделям
-    \end{itemize}
-    \note{В 1913 году Марков проанализировал последовательность гласных и согласных в романе Пушкина «Евгений Онегин» и показал, что она хорошо описывается цепью Маркова. Это классический пример применения теории к реальным данным и прямой предшественник современных языковых моделей.}
-\end{frame}
-
-\section{Цепи Маркова: язык теории}
-
-\begin{frame}{Определение цепи Маркова}
-    \begin{definition}
-        \(\{X_n\}\) — \emph{цепь Маркова}, если
-        \[
-        P(X_{n+1}=j \mid X_n=i,\, X_{n-1},\dots)
-        = P(X_{n+1}=j \mid X_n=i).
-        \]
-    \end{definition}
-    \begin{itemize}
-        \item<2-> Матрица \(P=(p_{ij})\), \(\sum_j p_{ij}=1\)
-        \item<3-> «Память» — \alert{один шаг}
-    \end{itemize}
-    \only<4->{
+% ------------------------------------------------------------
+\begin{frame}{Ответ Маркова: один пример}
     \begin{center}
     \begin{tikzpicture}[
-        state/.style={circle, draw=paperdark, line width=1pt, minimum size=0.9cm, fill=paperlight, font=\scriptsize},
-        >={Stealth[length=1.8mm]}
+        state/.style={circle, draw=paperdark, line width=1pt, minimum size=1cm, fill=paperlight, font=\small},
+        >={Stealth[length=2mm]}
     ]
-        \node[state] (A) at (0,0)    {\(A\)};
-        \node[state] (B) at (3,0)    {\(B\)};
-        \draw[->, ink] (A) edge[loop above] node[font=\tiny]{\(1/2\)} (A);
-        \draw[->, ink] (A) to[bend left=20] node[above, font=\tiny]{\(1/2\)} (B);
-        \draw[->, ink] (B) to[bend left=20] node[below, font=\tiny]{\(1/4\)} (A);
-        \draw[->, ink] (B) edge[loop above] node[font=\tiny]{\(3/4\)} (B);
+        \node[state] (A) at (0,0)  {\(A\)};
+        \node[state] (B) at (4,0)  {\(B\)};
+        \draw[->, ink] (A) edge[loop above] node[font=\scriptsize]{\(1/2\)} (A);
+        \draw[->, ink] (A) to[bend left=20] node[above, font=\scriptsize]{\(1/2\)} (B);
+        \draw[->, ink] (B) to[bend left=20] node[below, font=\scriptsize]{\(1/4\)} (A);
+        \draw[->, ink] (B) edge[loop above] node[font=\scriptsize]{\(3/4\)} (B);
     \end{tikzpicture}
-    \end{center}}
+    \end{center}
+    \begin{itemize}
+        \item<2-> Два состояния: \(A\) и \(B\)
+        \item<3-> Из \(A\) в \(B\) — 50\%, из \(B\) в \(A\) — 25\%
+        \item<4-> Долго наблюдаем — доля времени в \(B\) \alert{стремится к \(2/3\)}
+        \item<5-> Независимость \alert{не нужна}
+    \end{itemize}
+    \note{Марков построил пример: два состояния, переходы зависимы. Но доля времени в B всё равно стремится к 2/3 — независимо от того, откуда начали. Это и опровергало Некрасова.}
 \end{frame}
 
-\begin{frame}{Цепь Маркова: три состояния}
+% ------------------------------------------------------------
+\begin{frame}{Что такое цепь Маркова}
+    \begin{block}{Правило перехода}
+        Следующий шаг зависит \alert{только от текущего состояния}:\\
+        \(p_{ij}=P(X_{n+1}=j\mid X_n=i)\), \quad \(\sum_j p_{ij}=1\).\\
+        \(p_{ij}\) — вероятность перехода \(i\to j\) за один шаг.
+    \end{block}
+    \vspace{-1mm}
     \begin{center}
     \begin{tikzpicture}[
-        state/.style={circle, draw=paperdark, line width=1pt, minimum size=1.1cm, fill=paperlight, font=\small},
+        scale=0.72, transform shape,
+        state/.style={circle, draw=paperdark, line width=1pt, minimum size=1.0cm, fill=paperlight, font=\small},
         >={Stealth[length=2mm]}
     ]
         \node[state] (S) at (0,0)       {Солнце};
-        \node[state] (O) at (4.5,0)     {Облако};
-        \node[state] (D) at (2.25,-2.6) {Дождь};
+        \node[state] (O) at (4.2,0)     {Облако};
+        \node[state] (D) at (2.1,-2.0)  {Дождь};
 
         \draw[->, ink] (S) edge[loop above] node[font=\scriptsize]{\(0.8\)} (S);
         \draw[->, ink] (S) to[bend left=15]  node[above, font=\scriptsize]{\(0.2\)} (O);
@@ -248,224 +209,53 @@
         }
     \end{tikzpicture}
     \end{center}
-    \only<2->{\footnotesize Красным — пример траектории.}
+    \vspace{-2mm}
+    \only<2->{\footnotesize Красным — пример траектории: Солнце \(\to\) Облако \(\to\) Дождь.}
+    \note{Формула говорит: вероятность шага из i в j — это p_{ij}. Сумма по всем j равна 1, потому что из любого состояния куда-то перейти надо. Погода — классический пример: из Солнца 80\% остаться, 20\% стать облаком. Важно: вероятность следующего шага зависит только от текущей погоды.}
 \end{frame}
 
-\begin{frame}{Стационарное распределение}
+% ------------------------------------------------------------
+\begin{frame}{Как это работает в поисковике}
     \begin{itemize}
-        \item<1-> Неприводимая + апериодичная цепь
-        \item<2-> Единственное \(\pi\): \alert{\(\pi = \pi P\)}
-        \item<3-> \(X_n \to \pi\) независимо от старта
-        \item<4-> Основа PageRank
+        \item<1-> Страницы — состояния
+        \item<2-> Ссылки — переходы
+        \item<3-> Случайно кликаем долго
     \end{itemize}
-    \note{Для неприводимой и апериодичной цепи существует единственное стационарное распределение π = πP. Распределение X_n при n→∞ сходится к π независимо от начального состояния. Именно это свойство лежит в основе PageRank.}
+    \only<4->{
+    \begin{block}{PageRank: \(\pi=\pi P\)}
+        \(\pi\) — вектор важности страниц.\\
+        \(P\) — матрица переходов по ссылкам.\\
+        Вектор \(\pi\) не меняется после шага.
+    \end{block}}
+    \note{Формула π = πP означает: после одного шага распределение важности не меняется. Это и есть стационарное распределение. Google вычисляет этот вектор для графа Интернета. Загадка со старта раскрыта.}
 \end{frame}
 
-\section{Советская школа}
-
-\begin{frame}{Советская школа: Колмогоров и марковские процессы}
+% ------------------------------------------------------------
+\begin{frame}{Где это ещё работает}
     \begin{itemize}
-        \item<1-> 1933 — аксиоматика Колмогорова
-        \item<2-> Уравнения Колмогорова–Чепмена
-        \item<3-> Цепи со счётным множеством состояний
-        \item<4-> Эргодичность: Крылов–Боголюбов
-        \item<5-> Стационарные процессы: Хинчин
+        \item<1-> Предсказание текста: Марков проверил на «Онегине» (1913)
+        \item<2-> Распознавание речи (скрытые цепи Маркова)
+        \item<3-> Генеративные нейросети (диффузия)
     \end{itemize}
-    \note{А. Н. Колмогоров в 1933 году аксиоматизировал теорию вероятностей («Grundbegriffe der Wahrscheinlichkeitsrechnung»). Уравнения Колмогорова–Чепмена задают эволюцию переходных вероятностей. Теория цепей Маркова со счётным множеством состояний и эргодические теоремы Крылова–Боголюбова превратили марковские цепи из контрпримера в общий аппарат. А. Я. Хинчин развил теорию стационарных случайных процессов.}
+    \note{Марков взял «Евгения Онегина» и пересчитал гласные и согласные, чтобы проверить: можно ли предсказать следующую букву только по текущей. Это первая модель текста — прямой предшественник автодополнения и языковых моделей. Позже та же идея легла в распознавание речи и генеративные нейросети.}
 \end{frame}
 
-\begin{frame}{Марковские цепи в советской прикладной науке}
+% ------------------------------------------------------------
+\begin{frame}{Итог}
     \begin{itemize}
-        \item<1-> Массовое обслуживание: Хинчин, Поллячек
-        \item<2-> Надёжность технических систем
-        \item<3-> Стохастическая динамика и фильтрация
-        \item<4-> Планирование эксперимента и статистика
-    \end{itemize}
-    \note{В СССР марковские процессы стали рабочим инструментом теории массового обслуживания (А. Я. Хинчин, Г. П. Поллячек), теории надёжности, стохастической динамики и математической статистики. Именно советская школа превратила марковские цепи в универсальный язык прикладной вероятности.}
-\end{frame}
-
-\section{Цепи Маркова сегодня}
-
-\begin{frame}{PageRank: случайный блуждающий по вебу}
-    \begin{center}
-    \begin{tikzpicture}[
-        page/.style={rectangle, draw=paperdark, line width=1pt, minimum size=0.8cm, fill=paperlight, font=\scriptsize},
-        >={Stealth[length=1.8mm]}
-    ]
-        \node[page] (1) at (0,0)    {1};
-        \node[page] (2) at (2.5,0)  {2};
-        \node[page] (3) at (1.25,-1.8) {3};
-        \node[page] (4) at (3.75,-1.8) {4};
-        \draw[->, ink] (1) -- (2);
-        \draw[->, ink] (1) -- (3);
-        \draw[->, ink] (2) -- (4);
-        \draw[->, ink] (3) -- (2);
-        \draw[->, ink] (3) -- (4);
-        \draw[->, ink] (4) to[bend left=20] (1);
-    \end{tikzpicture}
-    \end{center}
-    \begin{itemize}
-        \item<2-> Страницы — состояния, ссылки — переходы
-        \item<3-> PageRank = компонента \alert{\(\pi\)}
-        \item<4-> Google ищет стационарный вектор графа
-    \end{itemize}
-    \note{Страницы — состояния цепи; гиперссылки — возможные переходы. PageRank страницы интерпретируется как компонента стационарного распределения марковской цепи, описывающей случайного блуждающего пользователя. Алгоритм Google, по сути, вычисляет этот стационарный вектор для графа Интернета. Современные приложения выросли из той же традиции, которую в XX веке развивала советская школа.}
-\end{frame}
-
-\begin{frame}{Марковская цепь в вашем телефоне}
-    \begin{itemize}
-        \item<1-> Предиктивный ввод — \(n\)-граммы
-        \item<2-> \(n\)-грамма = цепь порядка \(n-1\)
-        \item<3-> Языковые модели — потомки той же идеи
-    \end{itemize}
-    \pause
-    \begin{block}{Проверьте себя}
-        \large
-        Какая последовательность вероятнее при \(P(A\to A)=P(B\to B)=0.9\):\\
-        \texttt{АААААБББББ} или \texttt{АБАБАБАБАБ}?
-    \end{block}
-    \pause
-    \textbf{Ответ:} первая — цепь «любит» оставаться в состоянии.
-\end{frame}
-
-\begin{frame}{Нейросети: скрытые марковские модели}
-    \begin{itemize}
-        \item<1-> HMM — распознавание речи
-        \item<2-> Гибрид HMM + нейросеть
-        \item<3-> Перцептрон оценивает вероятности переходов
-    \end{itemize}
-    \note{Скрытые марковские модели долгое время были одной из самых успешных моделей в распознавании речи. Гибрид HMM и нейросетей использует нейросеть для оценки вероятностей состояний и переходов. Многослойный перцептрон в сочетании с HMM позволяет учитывать контекст и последовательность событий.}
-\end{frame}
-
-\begin{frame}{Диффузионные модели}
-    \begin{itemize}
-        \item<1-> Прямой процесс зашумления — марковская цепь
-        \item<2-> Обратный процесс учит нейросеть
-        \item<3-> Neural CTMC — непрерывные цепи для генерации
-    \end{itemize}
-    \note{В диффузионных моделях прямой процесс добавления шума является марковской цепью. Обратный процесс — восстановление данных из шума — изучается нейросетью. Современные подходы (Neural Continuous-Time Markov Chain) используют непрерывные марковские цепи для генерации языка и дискретных данных.}
-\end{frame}
-
-\begin{frame}{Другие применения}
-    \begin{itemize}
-        \item<1-> Сигналы: выделение на фоне шума
-        \item<2-> Финансы: временные ряды
-        \item<3-> Биология и климат: состояния систем
-        \item<4-> Экономика: поддержка решений
-    \end{itemize}
-\end{frame}
-
-\section{Хронология}
-
-\begin{frame}{От спора к алгоритму}
-    \begin{center}
-    \begin{tikzpicture}[
-        year/.style={font=\small\bfseries, text=paperdark},
-        event/.style={font=\scriptsize, align=center, text width=1.7cm, text=ink},
-        >={Stealth[length=2mm]}
-    ]
-        \draw[->, line width=1pt, paperdark] (0,0) -- (15,0);
-        \foreach \x/\y/\t in {
-            0.7/1856/{родился},
-            2.4/1886/{профессор, адъюнкт},
-            4.1/1896/{ординарный академик},
-            5.8/1906/{контрпример},
-            7.5/1913/{«Онегин»},
-            9.2/1922/{умер},
-            10.9/1933/{Колмогоров},
-            12.6/1998/{PageRank},
-            14.3/2026/{Neural CTMC}
-        }{
-            \draw[paperdark] (\x,0.15) -- (\x,-0.15);
-            \node[year, above=2pt] at (\x,0.2) {\y};
-            \node[event, below=4pt] at (\x,-0.2) {\t};
-        }
-    \end{tikzpicture}
-    \end{center}
-    \footnotesize{Спор 1906–1912 годов \(\to\) советская школа \(\to\) алгоритмы XXI века.}
-\end{frame}
-
-\section{Заключение}
-
-\begin{frame}{Проверь себя: три вопроса}
-    \begin{block}{1} Обязательна ли независимость для ЗБЧ? \end{block}
-    \pause
-    \begin{block}{2} Что такое стационарное распределение? \end{block}
-    \pause
-    \begin{block}{3} Почему PageRank — марковская цепь? \end{block}
-    \pause
-    \begin{block}{Ответы}
-        \large
-        1) Нет — контрпример 1906 года.\\
-        2) \(\pi=\pi P\).\\
-        3) Страницы — состояния, важность — компонента \(\pi\).
-    \end{block}
-\end{frame}
-
-\begin{frame}{Заключение}
-    \begin{itemize}
-        \item<1-> Спор о независимости и устойчивости средних
+        \item<1-> Спор о независимости
         \item<2-> Ответ Маркова — теория цепей
-        \item<3-> Советская школа: Колмогоров, Хинчин, Крылов–Боголюбов
-        \item<4-> Сегодня: поиск, речь, генеративный ИИ
-        \item<5-> Фундаментальная наука с долгим горизонтом
+        \item<3-> Сегодня: поиск, речь, ИИ
     \end{itemize}
-\end{frame}
-
-\begin{frame}{Полезные ссылки}
-    \begin{center}
-        \href{https://en.wikipedia.org/wiki/Markov_chain}
-             {\beamergotobutton{Markov chain}}
-        \quad
-        \href{https://en.wikipedia.org/wiki/Andrey_Markov}
-             {\beamergotobutton{Andrey Markov}}
-        \\[3mm]
-        \href{https://en.wikipedia.org/wiki/Andrey_Kolmogorov}
-             {\beamergotobutton{Andrey Kolmogorov}}
-        \quad
-        \href{https://en.wikipedia.org/wiki/PageRank}
-             {\beamergotobutton{PageRank}}
-        \\[3mm]
-        \href{https://en.wikipedia.org/wiki/Hidden_Markov_model}
-             {\beamergotobutton{Hidden Markov model}}
-        \quad
-        \href{https://en.wikipedia.org/wiki/Diffusion_model}
-             {\beamergotobutton{Diffusion model}}
-    \end{center}
-\end{frame}
-
-\section{Литература}
-
-\begin{frame}{Литература I}
-    \footnotesize
-    \begin{thebibliography}{9}
-        \bibitem{markov1900}
-            Марков А. А. \emph{Исчисление вероятностей}. СПб., 1900.
-        \bibitem{seneta1996}
-            Seneta E. Markov and the Birth of Chain Dependence Theory // International Statistical Review. 1996. Vol. 64, No. 3. P. 255–263.
-        \bibitem{markov1912}
-            Марков А. А. Отповедь П. А. Некрасову // Математический сборник. 1912. Т. 28, вып. 2. С. 215–227.
-        \bibitem{markov1913}
-            Марков А. А. Пример статистического исследования над текстом «Евгения Онегина» // Известия Имп. Академии наук. 1913.
-        \bibitem{nekrasov2004}
-            Nekrasov P. A. // Encyclopedia of Statistical Sciences. Wiley, 2004.
-    \end{thebibliography}
-\end{frame}
-
-\begin{frame}{Литература II}
-    \footnotesize
-    \begin{thebibliography}{9}
-        \bibitem{kolmogorov1933}
-            Колмогоров А. Н. Grundbegriffe der Wahrscheinlichkeitsrechnung. Berlin: Springer, 1933.
-        \bibitem{khinchin}
-            Хинчин А. Я. Работы по математической теории массового обслуживания. М.: Физматгиз, 1963.
-        \bibitem{krylov_bogolyubov}
-            Крылов Н. М., Боголюбов Н. Н. Общая теория меры в нелинейной механике. Киев, 1937.
-        \bibitem{ishii2021}
-            Ishii H., Tempo R. Markov Chains and Ranking Problems in Web Search // Encyclopedia of Systems and Control. Springer, 2021. P. 1175–1181.
-        \bibitem{neuralctmc2026}
-            Neural Continuous-Time Markov Chain: Discrete Diffusion via Decoupled Jump Timing and Direction // NeurIPS. 2026.
-    \end{thebibliography}
+    \vspace{3mm}
+    \pause
+    \begin{block}{Что почитать}
+        \footnotesize
+        Марков А. А. «Исчисление вероятностей» (1900).\\
+        Seneta E. Markov and the Birth of Chain Dependence Theory (1996).\\
+        Колмогоров А. Н. Grundbegriffe der Wahrscheinlichkeitsrechnung (1933).
+    \end{block}
+    \note{Фундаментальная наука с долгим горизонтом: от спора 1906 года к алгоритмам XXI века.}
 \end{frame}
 
 \end{document}
